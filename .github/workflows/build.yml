@@ -51,7 +51,8 @@ jobs:
 
       - name: Build Installer & Portable EXE (${{ matrix.edition }})
         run: |
-          npx electron-builder --win nsis portable ${{ matrix.arch_flag }} --config.artifactName="ScreenRecorderStudio-${{ matrix.edition }}-\${version}-\${arch}.\${ext}"
+          npx electron-builder --win nsis ${{ matrix.arch_flag }} --config.artifactName='ScreenRecorderStudio-${{ matrix.edition }}-Installer-${version}-${arch}.${ext}'
+          npx electron-builder --win portable ${{ matrix.arch_flag }} --config.artifactName='ScreenRecorderStudio-${{ matrix.edition }}-Portable-${version}-${arch}.${ext}'
 
       - name: Rename Portable EXE clearly
         shell: pwsh
