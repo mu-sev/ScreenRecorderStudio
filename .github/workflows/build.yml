@@ -20,18 +20,18 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 18
 
       - name: Install dependencies
         run: npm install
 
-      - name: Build Windows EXE (Installer + Portable)
+      - name: Build Windows EXE (32-bit + 64-bit compatible)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx electron-builder --win --x64 --publish always
+        run: npx electron-builder --win --ia32 --publish always
 
       - name: Upload EXE Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ScreenRecorderStudio-Windows-v1.1.0
+          name: ScreenRecorderStudio-Windows-v1.1.0-ia32
           path: dist/*.exe
