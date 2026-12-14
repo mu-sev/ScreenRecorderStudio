@@ -51,8 +51,8 @@ jobs:
 
       - name: Build Installer & Portable EXE (${{ matrix.edition }})
         run: |
-          npx electron-builder --win nsis ${{ matrix.arch_flag }} --config.artifactName='ScreenRecorderStudio-${{ matrix.edition }}-Installer-${version}-${arch}.${ext}'
-          npx electron-builder --win portable ${{ matrix.arch_flag }} --config.artifactName='ScreenRecorderStudio-${{ matrix.edition }}-Portable-${version}-${arch}.${ext}'
+          npx electron-builder --win nsis ${{ matrix.arch_flag }} --publish never --config.artifactName='ScreenRecorderStudio-${{ matrix.edition }}-Installer-${version}-${arch}.${ext}'
+          npx electron-builder --win portable ${{ matrix.arch_flag }} --publish never --config.artifactName='ScreenRecorderStudio-${{ matrix.edition }}-Portable-${version}-${arch}.${ext}'
 
       - name: Rename Portable EXE clearly
         shell: pwsh
@@ -67,12 +67,23 @@ jobs:
           name: ${{ matrix.artifact_name }}
           path: dist/*.exe
 
-      - name: Attach to GitHub Release (if tagged or pushed)
-        uses: softprops/action-gh-release@v2
-        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'push'
+  publish-release:
+    needs: build-matrix
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all Windows builds
+        uses: actions/download-artifact@v4
         with:
-          tag_name: v1.2.0
-          name: ScreenRecorderStudio v1.2.0 (All Windows 7-11 Editions)
+          pattern: "*_ScreenRecorderStudio-*"
+          merge-multiple: true
+          path: release-assets
+
+      - name: Attach builds to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ScreenRecorderStudio ${{ github.ref_name }} (All Windows 7-11 Editions)
           body: |
             ### اختر النسخة المناسبة لجهازك:
             - **Win10-11-64bit**: لويندوز 10 و 11 نظام 64-bit (الأحدث والأسرع).
@@ -80,6 +91,6 @@ jobs:
             - **Win7-8.1-64bit**: لويندوز 7 و 8 و 8.1 نظام 64-bit.
             - **Win7-8.1-32bit**: لويندوز 7 و 8 و 8.1 نظام 32-bit.
             *(كل حزمة تحتوي على ملف تثبيت Installer وملف تشغيل مباشر Portable)*
-          files: dist/*.exe
+          files: release-assets/*.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
