@@ -1,0 +1,57 @@
+{
+  "name": "screen-recorder-studio",
+  "version": "1.1.0",
+  "description": "ScreenRecorderStudio - Desktop Screen Recorder, Educational PiP Studio, Floating Overlay & Video Editor",
+  "author": {
+    "name": "Mohamed Mahmoud (dev-m2d)",
+    "email": "dev-m2d@users.noreply.github.com"
+  },
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "build": {
+    "appId": "com.devm2d.screenrecorderstudio",
+    "productName": "ScreenRecorderStudio",
+    "copyright": "Copyright \u00a9 2026 dev-m2d",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "mu-sev",
+        "repo": "ScreenRecorderStudio"
+      }
+    ],
+    "win": {
+      "icon": "assets/icon.png",
+      "publisherName": "dev-m2d",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ScreenRecorderStudio"
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}
