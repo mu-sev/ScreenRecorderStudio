@@ -848,7 +848,7 @@
       box.innerHTML = '';
       list.forEach((item) => {
         const icon = item.type === 'video' ? '🎬' : item.type === 'audio' ? '🎵' : '🖼️';
-        const fileUrl = 'file:///' + item.filePath.replace(/\/g, '/');
+        const fileUrl = 'file:///' + item.filePath.replace(/\\/g, '/');
         const row = document.createElement('div');
         row.className = 'history-item';
         row.innerHTML = `
@@ -858,7 +858,7 @@
           </div>
           <div style="display:flex; gap:6px; shrink:0;">
             ${item.type !== 'image' ? `<button onclick="openInEditor('${fileUrl}', ${item.type === 'audio'})">✂️ تحرير</button>` : ''}
-            <button onclick="openSavedFolder('${item.filePath.replace(/\/g, '\\')}')">📂 فتح</button>
+            <button onclick="openSavedFolder('${item.filePath.replace(/\\/g, '\\\\')}')">📂 فتح</button>
             <button onclick="removeHistoryItem('${item.id}')" style="color:#f87171;">🗑️</button>
           </div>
         `;
