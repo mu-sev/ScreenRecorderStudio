@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, screen, globalShortcut, dialog, shell, desktopCapturer } = require('electron');
+const { app, BrowserWindow, ipcMain, screen, globalShortcut, shell, desktopCapturer } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
@@ -95,19 +95,19 @@ function createOverlayWindow() {
     }
   });
 
-  // 5. استثناء القائمة العائمة من التقاط الشاشة على Windows (WDA_EXCLUDEFROMCAPTURE)
   if (typeof overlayWindow.setContentProtection === 'function') {
     overlayWindow.setContentProtection(true);
   }
   overlayWindow.setAlwaysOnTop(true, 'screen-saver');
-  overlayWindow.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+  if (typeof overlayWindow.setVisibleOnAllWorkspaces === 'function') {
+    overlayWindow.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+  }
   overlayWindow.loadFile('overlay.html');
   overlayWindow.on('closed', () => {
     overlayWindow = null;
   });
 }
 
-// اختصارات لوحة المفاتيح العالمية
 function registerShortcuts() {
   try {
     globalShortcut.register('CommandOrControl+Shift+R', () => {
@@ -125,7 +125,6 @@ function registerShortcuts() {
   } catch (e) {}
 }
 
-// IPC للقائمة العائمة
 ipcMain.on('overlay:show', () => createOverlayWindow());
 ipcMain.on('overlay:hide', () => {
   if (overlayWindow && !overlayWindow.isDestroyed()) overlayWindow.hide();
@@ -137,13 +136,11 @@ ipcMain.on('recorder:state', (_e, state) => {
   if (overlayWindow && !overlayWindow.isDestroyed()) overlayWindow.webContents.send('overlay:update', state);
 });
 
-// IPC مصادر الشاشة (لضمان العمل في Electron بدون قيود)
 ipcMain.handle('desktop:get-sources', async () => {
   const sources = await desktopCapturer.getSources({ types: ['screen', 'window'], thumbnailSize: { width: 320, height: 180 } });
   return sources.map(s => ({ id: s.id, name: s.name, thumbnail: s.thumbnail.toDataURL() }));
 });
 
-// 1. الحفظ الدائم في مجلد الفيديوهات + سجل دائم
 ipcMain.handle('storage:save-file', async (_e, { buffer, filename, type, duration, fps }) => {
   const dir = getStorageDir();
   const safeName = filename.replace(/[^a-zA-Z0-9._-]/g, '_');
@@ -182,7 +179,6 @@ ipcMain.handle('storage:delete-item', async (_e, id) => {
   return updated;
 });
 
-// الحفظ التلقائي للطوارئ والاستعادة
 ipcMain.handle('recovery:append-chunk', async (_e, { sessionId, buffer }) => {
   const recFile = path.join(getRecoveryDir(), `${sessionId}.webm`);
   fs.appendFileSync(recFile, Buffer.from(buffer));
@@ -217,7 +213,6 @@ ipcMain.handle('recovery:recover-to-history', async (_e, recFilePath) => {
   return item;
 });
 
-// نظام التحديثات التلقائي
 ipcMain.handle('updater:check', async () => {
   if (!autoUpdater) return { status: 'unavailable', message: 'نظام التحديث يعمل في النسخة المثبتة (.exe)' };
   try {

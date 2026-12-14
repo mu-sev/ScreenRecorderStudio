@@ -17,8 +17,6 @@
     }
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); overflow-x: hidden; }
-    
-    /* شريط علوي احترافي */
     header {
       background: #060609; border-bottom: 1px solid var(--border);
       padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
@@ -29,35 +27,22 @@
       width: 36px; height: 36px; border-radius: 10px;
       background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.45);
       display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 18px; font-weight: 900;
-      animation: glow 3s infinite alternate;
     }
-    @keyframes glow { from { box-shadow: 0 0 6px rgba(239,68,68,0.2); } to { box-shadow: 0 0 16px rgba(239,68,68,0.5); } }
     .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    
     button, select, input[type="text"], input[type="number"] {
       background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 8px 13px; font-size: 12px; font-weight: 700;
-      cursor: pointer; transition: all 0.18s ease;
+      border-radius: 10px; padding: 8px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     input[type="text"], input[type="number"] { cursor: text; }
-    button:hover:not(:disabled) { background: #1b1b24; border-color: #323242; transform: translateY(-1px); }
     button.active, button.primary { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); border-color: var(--accent); color: #fff; }
-    button.primary:hover:not(:disabled) { filter: brightness(1.1); box-shadow: 0 4px 16px rgba(239,68,68,0.35); }
-    button:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
-
+    button:disabled { opacity: 0.42; cursor: not-allowed; }
     .layout { max-width: 1240px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: 440px 1fr; gap: 16px; }
     @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
-
-    .card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
-      padding: 15px; margin-bottom: 14px; animation: fadeUp 0.25s ease;
-    }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 15px; margin-bottom: 14px; }
     .card-title { font-size: 13px; font-weight: 800; color: #e4e4e7; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .control-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; background: #07070a; border: 1px solid #181820; border-radius: 10px; margin-bottom: 8px; font-size: 12px; }
-    
     .stage-wrap {
       position: relative; width: 100%; aspect-ratio: 16/9; background: #030305;
       border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
@@ -74,10 +59,8 @@
       background: #07070a; border: 1px solid #181820; border-radius: 12px; padding: 10px 14px; margin-top: 10px;
     }
     .dot { width: 10px; height: 10px; border-radius: 50%; background: #3f3f46; display: inline-block; margin-left: 6px; }
-    .dot.live { background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: blink 1s infinite; }
-    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+    .dot.live { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
     .timer { font-family: monospace; font-size: 17px; font-weight: 900; color: #fff; }
-
     .history-item {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       background: #08080c; border: 1px solid #1a1a24; border-radius: 10px; padding: 9px 11px; margin-bottom: 8px; font-size: 12px;
@@ -85,8 +68,7 @@
     .toast {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
       background: #181820; border: 1px solid #323242; color: #fff;
-      padding: 10px 18px; border-radius: 12px; font-size: 12px; font-weight: 700;
-      z-index: 99; display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+      padding: 10px 18px; border-radius: 12px; font-size: 12px; font-weight: 700; z-index: 99; display: none;
     }
     .hidden { display: none !important; }
     input[type="range"] { accent-color: var(--accent); cursor: pointer; }
@@ -94,16 +76,14 @@
   </style>
 </head>
 <body>
-
   <header>
     <div class="brand">
       <div class="logo">●</div>
       <div>
-        <div style="font-weight:900; font-size:15px;">ScreenRecorderStudio <span style="color:var(--accent);font-size:11px;" id="verBadge">v1.1.0</span></div>
+        <div style="font-weight:900; font-size:15px;">ScreenRecorderStudio <span style="color:var(--accent);font-size:11px;" id="verBadge">v1.2.0</span></div>
         <div style="font-size:11px; color:var(--muted);" id="storagePathLabel">حفظ دائم تلقائي في مجلد الفيديوهات</div>
       </div>
     </div>
-
     <div class="nav-tabs">
       <button id="tabRec" class="active" onclick="switchTab('rec')">🎥 التسجيل والشرح</button>
       <button id="tabEdit" onclick="switchTab('edit')">✂️ محرر الفيديو المدمج</button>
@@ -114,7 +94,6 @@
 
   <div id="toastBox" class="toast"></div>
 
-  <!-- شريط استعادة تسجيل غير مكتمل -->
   <div id="recoveryBanner" class="hidden" style="max-width:1240px; margin:12px auto 0; padding:0 16px;">
     <div style="background:rgba(245,158,11,0.12); border:1px solid #f59e0b; border-radius:12px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; font-size:12px;">
       <span>⚠️ تم العثور على تسجيل لم يُحفظ بسبب إغلاق مفاجئ! هل تريد استعادته؟</span>
@@ -125,42 +104,36 @@
     </div>
   </div>
 
-  <!-- ================= 1. قسم التسجيل ================= -->
   <main id="viewRec" class="layout">
     <div>
-      <!-- أوضاع التسجيل والـ FPS -->
       <div class="card">
         <div class="card-title">
           <span>1. وضع التسجيل ومعدل الإطارات (FPS)</span>
-          <select id="fpsSelect" title="معدل الإطارات">
+          <select id="fpsSelect">
             <option value="30" selected>30 FPS (قياسي)</option>
             <option value="60">60 FPS (سلس)</option>
             <option value="120">120 FPS (فائق)</option>
           </select>
         </div>
-
         <div class="grid-3" style="margin-bottom:10px;">
           <button id="modeScreen" class="active" onclick="setMode('screen')">🖥️ شاشة + صوت</button>
           <button id="modeEdu" onclick="setMode('edu')">👨‍🏫 شرح (PiP)</button>
           <button id="modeAudio" onclick="setMode('audio')">🎙️ صوت فقط</button>
         </div>
-
         <div id="sourcePickerRow" class="control-row">
           <span>مصدر الشاشة:</span>
           <div style="display:flex; gap:6px; flex:1; margin-right:8px;">
             <select id="screenSourceSelect" style="flex:1;"></select>
-            <button onclick="refreshDesktopSources()" title="تحديث الشاشات">🔄</button>
+            <button onclick="refreshDesktopSources()">🔄</button>
           </div>
         </div>
       </div>
 
-      <!-- إعدادات الصوت المتقدمة -->
       <div class="card">
         <div class="card-title">
           <span>2. إعدادات الصوت والمايك المتقدمة</span>
           <span id="audioMeterTxt" style="font-size:11px; color:#34d399;">جاهز</span>
         </div>
-
         <div class="control-row">
           <label><input type="checkbox" id="sysAudioChk" checked> صوت النظام / التبويب</label>
           <div style="display:flex; align-items:center; gap:6px;">
@@ -168,7 +141,6 @@
             <input type="range" id="sysGainRange" min="0" max="2" step="0.1" value="1" style="width:80px;">
           </div>
         </div>
-
         <div class="control-row">
           <label><input type="checkbox" id="micAudioChk" checked> الميكروفون الخارجي</label>
           <div style="display:flex; align-items:center; gap:6px;">
@@ -176,7 +148,6 @@
             <input type="range" id="micGainRange" min="0" max="2.5" step="0.1" value="1.1" style="width:80px;">
           </div>
         </div>
-
         <div class="grid-2" style="margin-top:6px;">
           <select id="micDeviceSelect" style="width:100%;"><option value="">المايك الافتراضي</option></select>
           <label class="control-row" style="margin:0;"><input type="checkbox" id="noiseSuppressChk" checked> عزل الضوضاء والصدى</label>
@@ -184,13 +155,11 @@
         <canvas id="vuCanvas" width="400" height="28" style="width:100%; height:28px; background:#050508; border-radius:8px; margin-top:8px; border:1px solid #181820;"></canvas>
       </div>
 
-      <!-- إعدادات وضع الشرح التعليمي PiP -->
       <div id="eduSettingsCard" class="card hidden" style="border-color: rgba(239,68,68,0.4);">
         <div class="card-title">
           <span style="color:#f87171;">3. تخطيط الشرح (شاشة/شرائح + كاميرا)</span>
           <span style="font-size:11px; color:var(--muted);">اسحب الكاميرا بالماوس</span>
         </div>
-
         <div class="grid-2" style="margin-bottom:8px;">
           <input type="text" id="eduTitleInput" placeholder="عنوان الدرس أو اسمك..." />
           <select id="camShapeSelect">
@@ -198,7 +167,6 @@
             <option value="circle">إطار كاميرا دائري</option>
           </select>
         </div>
-
         <div class="grid-2" style="margin-bottom:8px;">
           <select id="eduBgSelect">
             <option value="dark">خلفية سوداء احترافية</option>
@@ -210,7 +178,6 @@
             <input type="range" id="camScaleRange" min="16" max="38" value="24" style="flex:1;">
           </div>
         </div>
-
         <div style="display:flex; gap:6px; align-items:center;">
           <button onclick="document.getElementById('slidesFileInput').click()" style="flex:1;">🖼️ رفع صور/شرائح شرح</button>
           <input type="file" id="slidesFileInput" accept="image/*" multiple class="hidden" onchange="loadSlides(event)">
@@ -220,14 +187,12 @@
         </div>
       </div>
 
-      <!-- أزرار التحكم والاختصارات -->
       <div class="card">
         <div style="display:flex; gap:10px; margin-bottom:10px; font-size:12px;">
           <label><input type="checkbox" id="countdownChk" checked> عد تنازلي 3ث</label>
           <label><input type="checkbox" id="spotlightChk" checked> إضاءة المؤشر</label>
           <label><input type="checkbox" id="overlayChk" checked> القائمة العائمة المخفية</label>
         </div>
-
         <div class="grid-2" style="margin-bottom:8px;">
           <button id="btnStart" class="primary" onclick="handleStartClick()">⏺️ بدء التسجيل</button>
           <button id="btnStop" disabled onclick="stopRecording()">⏹️ إنهاء وحفظ</button>
@@ -236,12 +201,10 @@
           <button id="btnPause" disabled onclick="togglePause()">⏸️ إيقاف مؤقت</button>
           <button onclick="captureScreenshot()">📸 لقطة شاشة فورية</button>
         </div>
-
         <div class="rec-bar">
           <div><span id="recDot" class="dot"></span><span id="recStateTxt" style="font-size:12px; font-weight:700;">في وضع الاستعداد</span></div>
           <div id="timerLbl" class="timer">00:00</div>
         </div>
-
         <div style="margin-top:8px; font-size:11px; color:var(--muted); display:flex; flex-wrap:wrap; gap:8px;">
           <span>بدء/إنهاء: <span class="kbd">Ctrl+Shift+R</span></span>
           <span>إيقاف: <span class="kbd">Ctrl+Shift+P</span></span>
@@ -251,7 +214,6 @@
       </div>
     </div>
 
-    <!-- المعاينة والسجل الدائم -->
     <div>
       <div class="card">
         <div class="card-title">
@@ -263,7 +225,6 @@
           <canvas id="mainCanvas" width="1280" height="720"></canvas>
         </div>
       </div>
-
       <div class="card">
         <div class="card-title">
           <span>💾 سجل التسجيلات الدائم (محفوظ على الجهاز)</span>
@@ -274,7 +235,6 @@
     </div>
   </main>
 
-  <!-- ================= 2. قسم محرر الفيديو المدمج ================= -->
   <section id="viewEdit" class="layout hidden">
     <div>
       <div class="card">
@@ -285,7 +245,6 @@
             <input type="file" accept="video/*,audio/*" class="hidden" onchange="openExternalEditorFile(event)">
           </label>
         </div>
-
         <div class="control-row">
           <span>بداية القص (ثانية):</span>
           <input type="number" id="trimStartNum" value="0" min="0" step="0.1" style="width:90px;" onchange="syncTrimInputs()">
@@ -294,12 +253,10 @@
           <span>نهاية القص (ثانية):</span>
           <input type="number" id="trimEndNum" value="10" min="0.5" step="0.1" style="width:90px;" onchange="syncTrimInputs()">
         </div>
-
         <div style="margin:10px 0;">
           <button onclick="markSplitPoint()" style="width:100%;">📍 تحديد نقطة تقسيم عند الوقت الحالي</button>
           <div id="splitInfoLbl" style="font-size:11px; color:var(--muted); margin-top:4px; text-align:center;">لم يتم تحديد نقطة تقسيم</div>
         </div>
-
         <div class="control-row">
           <span>سرعة التشغيل:</span>
           <select id="editSpeedSelect">
@@ -309,7 +266,6 @@
             <option value="2">2.0x</option>
           </select>
         </div>
-
         <div style="border-top:1px solid var(--border); padding-top:10px; margin-top:10px;">
           <div style="font-size:12px; font-weight:700; margin-bottom:6px;">إضافة نص / عنوان على الفيديو:</div>
           <div style="display:flex; gap:6px; margin-bottom:8px;">
@@ -322,14 +278,12 @@
             <option value="center">منتصف الشاشة</option>
           </select>
         </div>
-
         <button id="btnExportEdit" class="primary" style="width:100%; padding:11px;" onclick="exportEditedMedia()">
           💾 حفظ الفيديو المعدل في السجل الدائم
         </button>
         <div id="exportStatusLbl" style="font-size:11px; color:#f59e0b; text-align:center; margin-top:6px;"></div>
       </div>
     </div>
-
     <div>
       <div class="card">
         <div class="card-title">
@@ -352,6 +306,20 @@
   <video id="rawCamVid" autoplay muted playsinline class="hidden"></video>
 
   <script>
+    // Polyfill roundRect for Chromium 108 (Windows 7 / 8.1 Legacy build)
+    if (window.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+        if (w < 2 * r) r = w / 2;
+        if (h < 2 * r) r = h / 2;
+        this.moveTo(x + r, y);
+        this.arcTo(x + w, y, x + w, y + h, r);
+        this.arcTo(x + w, y + h, x, y + h, r);
+        this.arcTo(x, y + h, x, y, r);
+        this.arcTo(x, y, x + w, y, r);
+        return this;
+      };
+    }
+
     let currentMode = 'screen';
     let mediaRecorder = null;
     let recordedChunks = [];
@@ -361,8 +329,6 @@
     let isPaused = false, isMicMuted = false, elapsedSec = 0, timerHandle = null;
     let currentSessionId = null;
     let pendingRecoveryPath = null;
-
-    // متغيرات وضع الشرح PiP
     let slideImgs = [], slideIndex = 0;
     let pointerXY = { x: 640, y: 360 };
     let camBox = { x: 930, y: 460, w: 310, h: 215, dragging: false, ox: 0, oy: 0 };
@@ -383,14 +349,12 @@
         await refreshDesktopSources();
         await loadPersistentHistory();
 
-        // فحص وجود تسجيل غير مكتمل للاستعادة
         const recs = await window.desktopAPI.checkRecovery();
         if (recs && recs.length > 0) {
           pendingRecoveryPath = recs[0].filePath;
           document.getElementById('recoveryBanner').classList.remove('hidden');
         }
 
-        // استقبال أوامر القائمة العائمة والاختصارات
         window.desktopAPI.onCommand((cmd) => {
           if (!cmd || !cmd.action) return;
           if (cmd.action === 'toggle-start-stop') {
@@ -523,7 +487,6 @@
         mainCtx.fillStyle = grad;
         mainCtx.fillRect(0, 0, W, H);
 
-        // المربع الكبير (الشرح)
         mainCtx.fillStyle = '#0d0d12';
         mainCtx.fillRect(28, 28, 940, 560);
         if (sVid.readyState >= 2) {
@@ -540,7 +503,6 @@
           mainCtx.fillText('منطقة الشرح (شاشة الجهاز أو الشرائح)', 498, 308);
         }
 
-        // شريط العنوان
         const title = document.getElementById('eduTitleInput').value.trim();
         if (title) {
           mainCtx.fillStyle = '#14141c';
@@ -551,7 +513,6 @@
           mainCtx.fillText('🎓 ' + title, 948, 638);
         }
 
-        // المربع الصغير (الكاميرا)
         const scale = parseInt(document.getElementById('camScaleRange').value) / 100;
         const shape = document.getElementById('camShapeSelect').value;
         camBox.w = Math.round(W * scale);
@@ -605,7 +566,6 @@
       }
     }
 
-    // 3. إدارة الأخطاء وإرجاع الحالة للاستعداد عند رفض أي صلاحية
     function resetToReadyState(errorMessage) {
       clearInterval(timerHandle);
       cancelAnimationFrame(vuAnim);
@@ -672,7 +632,6 @@
         const wantSys = document.getElementById('sysAudioChk').checked;
         const wantMic = document.getElementById('micAudioChk').checked;
 
-        // 1. التقاط الشاشة
         if (currentMode === 'screen' || (currentMode === 'edu' && slideImgs.length === 0)) {
           try {
             screenStream = await acquireDesktopScreenStream(wantSys);
@@ -685,7 +644,6 @@
           }
         }
 
-        // 2. التقاط الكاميرا في وضع الشرح
         if (currentMode === 'edu') {
           try {
             camStream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 }, audio: false });
@@ -695,7 +653,6 @@
           }
         }
 
-        // 3. إعداد ومزج الصوت (4. اختبار مزج صوت النظام والمايك + 2. معالجة غياب الصوت)
         audioCtx = new AudioContext();
         const mixerDest = audioCtx.createMediaStreamDestination();
         let activeAudioSources = 0;
@@ -732,7 +689,6 @@
           }
         }
 
-        // 2. التحقق الصارم في وضع الصوت فقط من وجود مسار صوتي فعلي
         if (currentMode === 'audio' && (activeAudioSources === 0 || mixerDest.stream.getAudioTracks().length === 0)) {
           return resetToReadyState('⚠️ لا يوجد أي مسار صوتي نشط لتسجيله في وضع الصوت فقط!');
         }
@@ -747,7 +703,6 @@
           document.getElementById('audioMeterTxt').textContent = 'صامت (بدون صوت)';
         }
 
-        // 4. تجميع المسارات النهائية
         const finalTracks = [];
         if (currentMode !== 'audio') {
           const canvasStream = mainCanvas.captureStream(fps);
@@ -764,7 +719,6 @@
         mediaRecorder.ondataavailable = async (e) => {
           if (e.data && e.data.size > 0) {
             recordedChunks.push(e.data);
-            // حفظ تدريجي للاستعادة عند الطوارئ
             if (window.desktopAPI && currentSessionId) {
               const ab = await e.data.arrayBuffer();
               window.desktopAPI.appendRecoveryChunk({ sessionId: currentSessionId, buffer: ab });
@@ -775,7 +729,6 @@
         mediaRecorder.onstop = () => finalizeAndPersistRecording(fps);
         mediaRecorder.start(1000);
 
-        // تحديث واجهة التشغيل والقائمة العائمة
         isPaused = false; isMicMuted = false; elapsedSec = 0;
         document.getElementById('btnStart').disabled = true;
         document.getElementById('btnStop').disabled = false;
@@ -842,7 +795,6 @@
       }
     }
 
-    // 1. الحفظ الدائم على القرص الصلب وتحديث السجل الدائم
     async function finalizeAndPersistRecording(fps) {
       const isAudioOnly = currentMode === 'audio';
       const durationStr = document.getElementById('timerLbl').textContent;
@@ -962,7 +914,6 @@
       tick();
     }
 
-    // ================= محرر الفيديو المدمج =================
     let editorAnim = null, editorIsAudio = false, splitPointSec = null;
 
     function openExternalEditorFile(e) {

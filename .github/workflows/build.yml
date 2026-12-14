@@ -1,4 +1,4 @@
-name: Build and Release Windows EXE
+name: Build All Windows Editions (Win 7-11 x64 & 32-bit)
 
 on:
   push:
@@ -11,8 +11,29 @@ permissions:
   contents: write
 
 jobs:
-  build-windows:
+  build-matrix:
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - edition: Win10-11_64bit
+            electron_ver: "31.0.0"
+            arch_flag: "--x64"
+            artifact_name: "1_ScreenRecorderStudio-Win10-11-64bit"
+          - edition: Win10-11_32bit
+            electron_ver: "31.0.0"
+            arch_flag: "--ia32"
+            artifact_name: "2_ScreenRecorderStudio-Win10-11-32bit"
+          - edition: Win7-8.1_64bit
+            electron_ver: "22.3.27"
+            arch_flag: "--x64"
+            artifact_name: "3_ScreenRecorderStudio-Win7-8.1-64bit"
+          - edition: Win7-8.1_32bit
+            electron_ver: "22.3.27"
+            arch_flag: "--ia32"
+            artifact_name: "4_ScreenRecorderStudio-Win7-8.1-32bit"
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -20,18 +41,44 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 20
 
       - name: Install dependencies
         run: npm install
 
-      - name: Build Windows EXE (32-bit + 64-bit compatible)
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx electron-builder --win --ia32 --publish always
+      - name: Set Electron version (${{ matrix.electron_ver }}) for ${{ matrix.edition }}
+        run: npm install --save-dev electron@${{ matrix.electron_ver }}
 
-      - name: Upload EXE Artifacts
+      - name: Build Installer & Portable EXE (${{ matrix.edition }})
+        run: |
+          npx electron-builder --win nsis portable ${{ matrix.arch_flag }} --config.artifactName="ScreenRecorderStudio-${{ matrix.edition }}-\${version}-\${arch}.\${ext}"
+
+      - name: Rename Portable EXE clearly
+        shell: pwsh
+        run: |
+          Get-ChildItem -Path dist -Filter "*.exe" | ForEach-Object {
+            Write-Host "Built: $($_.Name) ($([math]::Round($_.Length / 1MB, 2)) MB)"
+          }
+
+      - name: Upload Artifact for ${{ matrix.edition }}
         uses: actions/upload-artifact@v4
         with:
-          name: ScreenRecorderStudio-Windows-v1.1.0-ia32
+          name: ${{ matrix.artifact_name }}
           path: dist/*.exe
+
+      - name: Attach to GitHub Release (if tagged or pushed)
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'push'
+        with:
+          tag_name: v1.2.0
+          name: ScreenRecorderStudio v1.2.0 (All Windows 7-11 Editions)
+          body: |
+            ### اختر النسخة المناسبة لجهازك:
+            - **Win10-11-64bit**: لويندوز 10 و 11 نظام 64-bit (الأحدث والأسرع).
+            - **Win10-11-32bit**: لويندوز 10 و 11 نظام 32-bit.
+            - **Win7-8.1-64bit**: لويندوز 7 و 8 و 8.1 نظام 64-bit.
+            - **Win7-8.1-32bit**: لويندوز 7 و 8 و 8.1 نظام 32-bit.
+            *(كل حزمة تحتوي على ملف تثبيت Installer وملف تشغيل مباشر Portable)*
+          files: dist/*.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
